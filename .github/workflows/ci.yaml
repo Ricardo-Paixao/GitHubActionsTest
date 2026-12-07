@@ -8,9 +8,9 @@ jobs:
       - name: Run tests
         run: python -m unittest discover
   build-docker:
+    needs: test
     runs-on: ubuntu-latest
     steps:
-      - needs: test
       - uses: actions/checkout@v6
       - name: Build Docker image
         run: docker build -t my-image:${{ github.sha }} .
